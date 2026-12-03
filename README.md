@@ -1,10 +1,5 @@
 # SSH Bruteforce Log Analyzer
 
-![Python](https://shields.io)
-![SQLite](https://shields.io)
-![Platform](https://shields.io)
-![License](https://shields.io)
-
 A lightweight Python CLI security tool designed to parse Linux SSH authentication logs (`/var/log/auth.log`), store suspicious events in a relational SQLite database, detect bruteforce attacks, and generate actionable HTML incident reports with ready-to-use UFW firewall rules.
 
 ## Key Features
