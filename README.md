@@ -1,4 +1,4 @@
-# 🛡️ SSH Bruteforce Log Analyzer
+# SSH Bruteforce Log Analyzer
 
 A lightweight Python CLI security tool designed to parse Linux SSH authentication logs (`/var/log/auth.log`), store suspicious events in an SQLite database, detect bruteforce attacks, and generate actionable HTML incident reports with ready-to-use UFW firewall rules.
 
@@ -11,16 +11,22 @@ A lightweight Python CLI security tool designed to parse Linux SSH authenticatio
 ## Project Structure
 ```text
 ssh-bruteforce-analyzer/
-├── data/
-│   └── sample_auth.log       # Sample Linux auth.log for testing
-├── reports/                  # Generated HTML reports output directory
-├── src/
-│   ├── __init__.py
-│   ├── parser.py             # Regex log extraction engine
-│   ├── database.py           # SQLite storage and SQL analytics
-│   └── reporter.py           # HTML report builder
-├── main.py                   # CLI entry point
-└── README.md
+|-- assets/
+
+|   |-- cli_output.png        # Terminal execution preview
+|   \-- html_report.png       # Generated HTML report preview
+|-- data/
+|   \-- sample_auth.log       # Sample Linux auth.log for testing
+|-- reports/                  # Generated HTML reports output directory
+|-- src/
+
+|   |-- __init__.py
+|   |-- parser.py             # Regex log extraction engine
+|   |-- database.py           # SQLite storage and SQL analytics
+|   \-- reporter.py           # HTML report builder
+|-- main.py                   # CLI entry point
+|-- run.bat                   # One-click Windows launcher
+\-- README.md
 ```
 
 ## Quick Start
@@ -32,17 +38,30 @@ ssh-bruteforce-analyzer/
    ```
 
 2. **Run with sample logs (zero external dependencies required):**
-   ```bash
-   python main.py
-   ```
+   * **Linux / macOS:**
+     ```bash
+     python3 main.py
+     ```
+   * **Windows (CLI or double-click `run.bat`):**
+     ```cmd
+     py main.py
+     ```
 
 3. **Analyze a real Linux server log with a custom threshold:**
    ```bash
-   python main.py -f /var/log/auth.log -t 5
+   python3 main.py -f /var/log/auth.log -t 5
    ```
 
 4. **View the report:**
    Open `reports/security_report.html` in any web browser.
+
+## Screenshots
+
+### CLI Execution
+![CLI Output](assets/cli_output.png)
+
+### Generated HTML Security Report
+![HTML Report](assets/html_report.png)
 
 ## License
 MIT
