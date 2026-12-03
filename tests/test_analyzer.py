@@ -7,7 +7,7 @@ from src.database import SecurityDatabase
 
 class TestSSHBruteforceAnalyzer(unittest.TestCase):
     def test_parse_valid_and_invalid_logs(self):
-        """Проверяет парсинг валидных, невалидных пользователей и игнорирование левых строк."""
+        """Verifies parsing of valid/invalid usernames and ignoring irrelevant log lines."""
         sample_logs = (
             "Dec  8 10:15:01 server sshd[1234]: Failed password for root from 45.33.32.156 port 22 ssh2\n"
             "Dec  8 10:15:05 server sshd[1235]: Failed password for invalid user admin from 91.240.118.172 port 54321 ssh2\n"
@@ -30,12 +30,12 @@ class TestSSHBruteforceAnalyzer(unittest.TestCase):
             os.remove(tmp_path)
 
     def test_parse_missing_file(self):
-        """Проверяет, что при отсутствии файла возвращается пустой список без падения."""
+        """Ensures an empty list is returned without crashing when the log file is missing."""
         events = parse_auth_log("non_existent_file.log")
         self.assertEqual(events, [])
 
     def test_database_aggregation_and_threshold(self):
-        """Проверяет запись событий в SQLite и фильтрацию IP по порогу попыток."""
+        """Tests SQLite event insertion and IP filtering by failed attempt threshold."""
         with tempfile.NamedTemporaryFile(delete=False) as tmp_db:
             db_path = tmp_db.name
 
