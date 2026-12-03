@@ -22,14 +22,12 @@ A lightweight Python CLI security tool designed to parse Linux SSH authenticatio
 ```text
 ssh-bruteforce-analyzer/
 |-- assets/
-
 |   |-- cli_output.png        # Terminal execution preview
 |   \-- html_report.png       # Generated HTML report preview
 |-- data/
 |   \-- sample_auth.log       # Sample Linux auth.log for testing
 |-- reports/                  # Generated HTML reports output directory
 |-- src/
-
 |   |-- __init__.py
 |   |-- parser.py             # Regex log extraction engine
 |   |-- database.py           # SQLite storage and SQL analytics
